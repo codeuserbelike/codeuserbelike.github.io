@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio de Orlando Mo Chen — Estudiante de Ingeniería de Sistemas, Analítica de Datos, Backend y Cloud (AWS). Proyectos de ML financiero, BI, APIs y arquitectura en la nube." />
+  <meta name="author" content="Orlando Mo Chen" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Orlando Mo Chen · Analítica de Datos, Backend & Cloud (AWS)" />
+  <meta property="og:description" content="Portafolio de proyectos en Machine Learning, Analítica Financiera, BI, Backend (Java/Spring Boot, FastAPI) y AWS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://codeuserbelike.github.io/" />
+  <meta property="og:image" content="https://codeuserbelike.github.io/assets/avatar.png" />
+
+  <title>Orlando Mo Chen · Analítica de Datos, Backend &amp; Cloud</title>
+
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+
+  <!-- Fonts: Inter & JetBrains Mono with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="skip_link">Saltar al contenido principal</a>
+
+  <!-- Ambient background glow -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb-cyan"></div>
+    <div class="bg-orb bg-orb-emerald"></div>
+  </div>
+
+  <!-- 1. Sticky Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Orlando Mo Chen - Inicio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Orlando Mo Chen</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#sobre-mi" class="nav-link" data-i18n="nav_about">Sobre mí</a>
+        <a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a>
+        <a href="#habilidades" class="nav-link" data-i18n="nav_skills">Habilidades</a>
+        <a href="#certificaciones" class="nav-link" data-i18n="nav_certs">Certificaciones</a>
+        <a href="#contacto" class="nav-link" data-i18n="nav_contact">Contacto</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="icon-btn lang-btn"
+          aria-label="Cambiar idioma a inglés"
+          title="ES / EN"
+        >
+          <span class="lang-code" id="lang-label">ES</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Cambiar a modo claro"
+          title="Cambiar tema"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-btn menu-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav class="container mobile-nav" aria-label="Navegación móvil">
+        <a href="#sobre-mi" class="mobile-link" data-i18n="nav_about">Sobre mí</a>
+        <a href="#proyectos" class="mobile-link" data-i18n="nav_projects">Proyectos</a>
+        <a href="#habilidades" class="mobile-link" data-i18n="nav_skills">Habilidades</a>
+        <a href="#certificaciones" class="mobile-link" data-i18n="nav_certs">Certificaciones</a>
+        <a href="#contacto" class="mobile-link" data-i18n="nav_contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 2. Hero & Sobre mí Section -->
+    <section id="sobre-mi" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-avatar-wrap">
+          <div class="avatar-ring">
+            <img
+              src="assets/avatar.png"
+              alt="Foto de perfil de Orlando Mo Chen"
+              class="avatar-img"
+              width="210"
+              height="210"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_status">Disponible para prácticas &amp; proyectos</span>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-kicker mono" data-i18n="hero_kicker">&gt; Hola, soy</p>
+          <h1 class="hero-title">Orlando Mo Chen</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Estudiante de Ingeniería de Sistemas · Analítica de Datos · Backend · Cloud (AWS)
+          </p>
+
+          <div class="hero-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="hero_location">Cartagena, Colombia — Universidad de Cartagena</span>
+            </span>
+          </div>
+
+          <div class="lang-badges" aria-label="Idiomas">
+            <span class="badge badge-cyan mono">ES · <span data-i18n="lang_native">Nativo</span></span>
+            <span class="badge badge-emerald mono">ZH · <span data-i18n="lang_native">Nativo</span></span>
+            <span class="badge badge-slate mono">EN · B1</span>
+          </div>
+
+          <p class="hero-bio" data-i18n="hero_bio">
+            Construyo soluciones end-to-end que unen ciencia de datos, analítica financiera, arquitecturas backend robustas y despliegue en la nube. Enfocado en transformar datos transaccionales en métricas claras, modelos reproducibles y APIs listas para producción.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://codeuserbelike.github.io/dashboard-financiero-react/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span data-i18n="cta_live_demo">Ver Demo en Vivo (React)</span>
+            </a>
+
+            <a
+              href="https://github.com/codeuserbelike"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/orlando-mo-chen-94b80a428/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Strip -->
+      <div class="container highlights-strip">
+        <div class="highlight-card">
+          <span class="highlight-value mono">9</span>
+          <span class="highlight-label" data-i18n="stat_projects">Proyectos técnicos</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-value mono">2x AWS</span>
+          <span class="highlight-label" data-i18n="stat_aws">Certificaciones Academy</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-value mono">3</span>
+          <span class="highlight-label" data-i18n="stat_langs">Idiomas (ES · ZH · EN)</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-value mono">E2E</span>
+          <span class="highlight-label" data-i18n="stat_focus">Datos · Backend · Cloud</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Projects Showcase -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="projects_eyebrow">01 / PORTAFOLIO</span>
+          <h2 class="section-title" data-i18n="projects_title">Proyectos Destacados</h2>
+          <p class="section-desc" data-i18n="projects_desc">
+            Selección de proyectos en analítica financiera, machine learning, inteligencia de negocios y desarrollo backend con métricas verificables.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+            <span data-i18n="filter_all">Todos</span>
+            <span class="filter-count mono" data-count="all">9</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="analytics" aria-pressed="false">
+            <span data-i18n="filter_analytics">Analítica &amp; ML</span>
+            <span class="filter-count mono" data-count="analytics">6</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">
+            <span data-i18n="filter_backend">Backend</span>
+            <span class="filter-count mono" data-count="backend">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">
+            <span data-i18n="filter_frontend">Frontend &amp; BI</span>
+            <span class="filter-count mono" data-count="frontend">1</span>
+          </button>
+        </div>
+
+        <!-- Projects Grid (rendered dynamically by app.js) -->
+        <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Tech Stack Grid -->
+    <section id="habilidades" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="skills_eyebrow">02 / STACK TECNOLÓGICO</span>
+          <h2 class="section-title" data-i18n="skills_title">Habilidades &amp; Herramientas</h2>
+          <p class="section-desc" data-i18n="skills_desc">
+            Tecnologías que utilizo para modelar datos, diseñar APIs seguras y desplegar aplicaciones escalables.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Lenguajes -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon skill-icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="skill-title" data-i18n="skill_cat_languages">Lenguajes</h3>
+            </div>
+            <ul class="skill-tags">
+              <li>Python</li>
+              <li>Java 21</li>
+              <li>SQL (PostgreSQL / MySQL)</li>
+              <li>JavaScript (ES6+)</li>
+              <li>TypeScript</li>
+              <li>HTML5 &amp; CSS3</li>
+            </ul>
+          </article>
+
+          <!-- Analítica, BI & ML -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon skill-icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <h3 class="skill-title" data-i18n="skill_cat_analytics">Analítica, BI &amp; ML</h3>
+            </div>
+            <ul class="skill-tags">
+              <li>pandas &amp; NumPy</li>
+              <li>scikit-learn</li>
+              <li>Power BI &amp; DAX</li>
+              <li>Streamlit</li>
+              <li>Excel Avanzado</li>
+              <li>ETL / Modelo Estrella</li>
+              <li>CRISP-DM</li>
+            </ul>
+          </article>
+
+          <!-- Backend & Frontend -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon skill-icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="skill-title" data-i18n="skill_cat_web">Backend &amp; Frontend</h3>
+            </div>
+            <ul class="skill-tags">
+              <li>Spring Boot</li>
+              <li>FastAPI</li>
+              <li>React</li>
+              <li>REST APIs &amp; OpenAPI</li>
+              <li>JWT &amp; OWASP</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+            </ul>
+          </article>
+
+          <!-- Cloud & DevOps -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon skill-icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+              </div>
+              <h3 class="skill-title" data-i18n="skill_cat_cloud">Cloud &amp; DevOps</h3>
+            </div>
+            <ul class="skill-tags">
+              <li>AWS (EC2, S3, Lambda, IAM, RDS)</li>
+              <li>Docker &amp; Compose</li>
+              <li>Git &amp; GitHub</li>
+              <li>GitHub Actions / Pages</li>
+              <li>Linux / CLI</li>
+              <li>Pytest &amp; JUnit</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Certificaciones & Educación -->
+    <section id="certificaciones" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="certs_eyebrow">03 / FORMACIÓN</span>
+          <h2 class="section-title" data-i18n="certs_title">Certificaciones &amp; Educación</h2>
+          <p class="section-desc" data-i18n="certs_desc">
+            Formación universitaria en ingeniería de software y certificaciones oficiales en arquitectura y desarrollo en la nube.
+          </p>
+        </div>
+
+        <div class="credentials-grid">
+          <!-- Education Card -->
+          <article class="credential-card credential-edu reveal">
+            <div class="credential-top">
+              <span class="badge badge-cyan mono" data-i18n="edu_badge">Educación</span>
+              <span class="credential-date mono" data-i18n="edu_period">2021 – Actualidad</span>
+            </div>
+            <h3 class="credential-title" data-i18n="edu_degree">Ingeniería de Sistemas</h3>
+            <p class="credential-org">Universidad de Cartagena · Cartagena, Colombia</p>
+            <p class="credential-desc" data-i18n="edu_desc">
+              Formación integral en algoritmos, estructuras de datos, bases de datos relacionales y NoSQL, ingeniería de software, analítica de datos y arquitectura de sistemas distribuidos.
+            </p>
+          </article>
+
+          <!-- AWS Cloud Developing -->
+          <article class="credential-card reveal">
+            <div class="credential-top">
+              <span class="badge badge-emerald mono">AWS Academy</span>
+              <span class="credential-date mono">2026</span>
+            </div>
+            <h3 class="credential-title">AWS Academy Graduate – Cloud Developing</h3>
+            <p class="credential-org">Amazon Web Services (AWS)</p>
+            <p class="credential-desc" data-i18n="cert_dev_desc">
+              Desarrollo, despliegue y depuración de aplicaciones nativas en la nube utilizando SDKs de AWS, APIs serverless (Lambda, API Gateway), almacenamiento gestionado y seguridad con IAM.
+            </p>
+          </article>
+
+          <!-- AWS Cloud Foundations -->
+          <article class="credential-card reveal">
+            <div class="credential-top">
+              <span class="badge badge-emerald mono">AWS Academy</span>
+              <span class="credential-date mono">2024</span>
+            </div>
+            <h3 class="credential-title">AWS Academy Graduate – Cloud Foundations</h3>
+            <p class="credential-org">Amazon Web Services (AWS)</p>
+            <p class="credential-desc" data-i18n="cert_found_desc">
+              Fundamentos de arquitectura en la nube, servicios core de cómputo, redes, almacenamiento, bases de datos, seguridad, precios y buenas prácticas del AWS Well-Architected Framework.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contacto -->
+    <section id="contacto" class="section section-alt">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <span class="section-eyebrow mono" data-i18n="contact_eyebrow">04 / CONTACTO</span>
+            <h2 class="section-title" data-i18n="contact_title">¿Conversamos?</h2>
+            <p class="section-desc" data-i18n="contact_desc">
+              Estoy abierto a oportunidades en analítica de datos, ciencia de datos, desarrollo backend y cloud. Escríbeme directamente o conecta conmigo en LinkedIn y GitHub.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <a
+              href="mailto:omochen@unicartagena.edu.co"
+              class="contact-card"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label">Email</span>
+                <span class="contact-value mono">omochen@unicartagena.edu.co</span>
+              </div>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/orlando-mo-chen-94b80a428/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">Orlando Mo Chen</span>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/codeuserbelike"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                </svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value mono">@codeuserbelike</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="contact-utility">
+            <button type="button" id="copy-email-btn" class="btn btn-outline btn-sm">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-email-text" data-i18n="copy_email">Copiar correo electrónico</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © <span id="year">2026</span> Orlando Mo Chen · <span data-i18n="footer_built">Hecho con HTML, CSS y JS puro · Desplegado en GitHub Pages</span>
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/codeuserbelike" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/orlando-mo-chen-94b80a428/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:omochen@unicartagena.edu.co">Email</a>
+        <a href="#top" data-i18n="back_to_top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

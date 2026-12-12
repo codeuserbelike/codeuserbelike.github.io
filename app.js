@@ -1,0 +1,625 @@
+/* ==========================================================================
+   Orlando Mo Chen — Portfolio Application Logic
+   Pure ES6+ (Zero dependencies): i18n (ES/EN), Theme Toggle, Project Filters
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const GITHUB_BASE = 'https://github.com/codeuserbelike/';
+  const EMAIL_ADDRESS = 'omochen@unicartagena.edu.co';
+
+  const I18N = {
+    es: {
+      page_title: 'Orlando Mo Chen · Analítica de Datos, Backend & Cloud',
+      skip_link: 'Saltar al contenido principal',
+      nav_about: 'Sobre mí',
+      nav_projects: 'Proyectos',
+      nav_skills: 'Habilidades',
+      nav_certs: 'Certificaciones',
+      nav_contact: 'Contacto',
+      hero_status: 'Disponible para prácticas & proyectos',
+      hero_kicker: '> Hola, soy',
+      hero_subtitle: 'Estudiante de Ingeniería de Sistemas · Analítica de Datos · Backend · Cloud (AWS)',
+      hero_location: 'Cartagena, Colombia — Universidad de Cartagena',
+      lang_native: 'Nativo',
+      hero_bio:
+        'Construyo soluciones end-to-end que unen ciencia de datos, analítica financiera, arquitecturas backend robustas y despliegue en la nube. Enfocado en transformar datos transaccionales en métricas claras, modelos reproducibles y APIs listas para producción.',
+      cta_live_demo: 'Ver Demo en Vivo (React)',
+      stat_projects: 'Proyectos técnicos',
+      stat_aws: 'Certificaciones Academy',
+      stat_langs: 'Idiomas (ES · ZH · EN)',
+      stat_focus: 'Datos · Backend · Cloud',
+      projects_eyebrow: '01 / PORTAFOLIO',
+      projects_title: 'Proyectos Destacados',
+      projects_desc:
+        'Selección de proyectos en analítica financiera, machine learning, inteligencia de negocios y desarrollo backend con métricas verificables.',
+      filter_all: 'Todos',
+      filter_analytics: 'Analítica & ML',
+      filter_backend: 'Backend',
+      filter_frontend: 'Frontend & BI',
+      live_badge: 'Demo en Vivo',
+      btn_demo: 'Demo en Vivo',
+      btn_repo: 'Ver Código',
+      skills_eyebrow: '02 / STACK TECNOLÓGICO',
+      skills_title: 'Habilidades & Herramientas',
+      skills_desc:
+        'Tecnologías que utilizo para modelar datos, diseñar APIs seguras y desplegar aplicaciones escalables.',
+      skill_cat_languages: 'Lenguajes',
+      skill_cat_analytics: 'Analítica, BI & ML',
+      skill_cat_web: 'Backend & Frontend',
+      skill_cat_cloud: 'Cloud & DevOps',
+      certs_eyebrow: '03 / FORMACIÓN',
+      certs_title: 'Certificaciones & Educación',
+      certs_desc:
+        'Formación universitaria en ingeniería de software y certificaciones oficiales en arquitectura y desarrollo en la nube.',
+      edu_badge: 'Educación',
+      edu_period: '2021 – Actualidad',
+      edu_degree: 'Ingeniería de Sistemas',
+      edu_desc:
+        'Formación integral en algoritmos, estructuras de datos, bases de datos relacionales y NoSQL, ingeniería de software, analítica de datos y arquitectura de sistemas distribuidos.',
+      cert_dev_desc:
+        'Desarrollo, despliegue y depuración de aplicaciones nativas en la nube utilizando SDKs de AWS, APIs serverless (Lambda, API Gateway), almacenamiento gestionado y seguridad con IAM.',
+      cert_found_desc:
+        'Fundamentos de arquitectura en la nube, servicios core de cómputo, redes, almacenamiento, bases de datos, seguridad, precios y buenas prácticas del AWS Well-Architected Framework.',
+      contact_eyebrow: '04 / CONTACTO',
+      contact_title: '¿Conversamos?',
+      contact_desc:
+        'Estoy abierto a oportunidades en analítica de datos, ciencia de datos, desarrollo backend y cloud. Escríbeme directamente o conecta conmigo en LinkedIn y GitHub.',
+      copy_email: 'Copiar correo electrónico',
+      copied_email: '¡Correo copiado!',
+      footer_built: 'Hecho con HTML, CSS y JS puro · Desplegado en GitHub Pages',
+      back_to_top: 'Volver arriba ↑',
+      aria_lang_toggle: 'Cambiar idioma a inglés',
+      aria_theme_to_light: 'Cambiar a modo claro',
+      aria_theme_to_dark: 'Cambiar a modo oscuro',
+      cat_labels: {
+        analytics: 'Analítica & ML',
+        backend: 'Backend',
+        frontend: 'Frontend & BI',
+      },
+    },
+    en: {
+      page_title: 'Orlando Mo Chen · Data Analytics, Backend & Cloud',
+      skip_link: 'Skip to main content',
+      nav_about: 'About',
+      nav_projects: 'Projects',
+      nav_skills: 'Skills',
+      nav_certs: 'Certifications',
+      nav_contact: 'Contact',
+      hero_status: 'Open to internships & projects',
+      hero_kicker: '> Hi, I am',
+      hero_subtitle: 'Systems Engineering Student · Data Analytics · Backend · Cloud (AWS)',
+      hero_location: 'Cartagena, Colombia — Universidad de Cartagena',
+      lang_native: 'Native',
+      hero_bio:
+        'I build end-to-end solutions bridging data science, financial analytics, resilient backend architectures, and cloud deployment. Focused on turning transactional data into clear KPIs, reproducible ML models, and production-ready APIs.',
+      cta_live_demo: 'View Live Demo (React)',
+      stat_projects: 'Technical projects',
+      stat_aws: 'AWS Academy Badges',
+      stat_langs: 'Languages (ES · ZH · EN)',
+      stat_focus: 'Data · Backend · Cloud',
+      projects_eyebrow: '01 / PORTFOLIO',
+      projects_title: 'Featured Projects',
+      projects_desc:
+        'Selected work across financial analytics, machine learning, business intelligence, and backend engineering with measurable outcomes.',
+      filter_all: 'All',
+      filter_analytics: 'Analytics & ML',
+      filter_backend: 'Backend',
+      filter_frontend: 'Frontend & BI',
+      live_badge: 'Live Demo',
+      btn_demo: 'Live Demo',
+      btn_repo: 'Source Code',
+      skills_eyebrow: '02 / TECH STACK',
+      skills_title: 'Skills & Tools',
+      skills_desc:
+        'Technologies I use to model data, architect secure APIs, and ship scalable cloud applications.',
+      skill_cat_languages: 'Languages',
+      skill_cat_analytics: 'Analytics, BI & ML',
+      skill_cat_web: 'Backend & Frontend',
+      skill_cat_cloud: 'Cloud & DevOps',
+      certs_eyebrow: '03 / CREDENTIALS',
+      certs_title: 'Certifications & Education',
+      certs_desc:
+        'University training in software engineering alongside official cloud architecture and development certifications.',
+      edu_badge: 'Education',
+      edu_period: '2021 – Present',
+      edu_degree: 'B.S. in Systems Engineering',
+      edu_desc:
+        'Comprehensive foundation in algorithms, data structures, relational and NoSQL databases, software engineering, data analytics, and distributed systems.',
+      cert_dev_desc:
+        'Developing, deploying, and debugging cloud-native applications using AWS SDKs, serverless APIs (Lambda, API Gateway), managed storage, and IAM security.',
+      cert_found_desc:
+        'Cloud architecture fundamentals covering core compute, networking, storage, databases, security, pricing, and AWS Well-Architected best practices.',
+      contact_eyebrow: '04 / CONTACT',
+      contact_title: "Let's Connect",
+      contact_desc:
+        'Open to opportunities in data analytics, data science, backend engineering, and cloud. Reach out directly via email or connect on LinkedIn and GitHub.',
+      copy_email: 'Copy email address',
+      copied_email: 'Email copied!',
+      footer_built: 'Built with vanilla HTML, CSS & JS · Hosted on GitHub Pages',
+      back_to_top: 'Back to top ↑',
+      aria_lang_toggle: 'Switch language to Spanish',
+      aria_theme_to_light: 'Switch to light mode',
+      aria_theme_to_dark: 'Switch to dark mode',
+      cat_labels: {
+        analytics: 'Analytics & ML',
+        backend: 'Backend',
+        frontend: 'Frontend & BI',
+      },
+    },
+  };
+
+  const PROJECTS = [
+    {
+      repo: 'dashboard-financiero-react',
+      category: 'frontend',
+      featured: true,
+      liveUrl: 'https://codeuserbelike.github.io/dashboard-financiero-react/',
+      metric: {
+        es: 'Demo Interactiva · KPIs Financieros',
+        en: 'Interactive Demo · Financial KPIs',
+      },
+      title: {
+        es: 'Dashboard Financiero Interactivo',
+        en: 'Interactive Financial Dashboard',
+      },
+      description: {
+        es: 'Aplicación web en React para visualizar KPIs bancarios, flujo de caja, cartera y tendencias con filtros dinámicos y diseño responsivo.',
+        en: 'React web application visualizing banking KPIs, cash flow, portfolio metrics, and trends with dynamic filters and responsive design.',
+      },
+      tags: ['React', 'JavaScript', 'Charts', 'BI', 'GitHub Pages'],
+    },
+    {
+      repo: 'deteccion-fraude-transacciones',
+      category: 'analytics',
+      metric: {
+        es: 'F1 0.87 · -36% Falsos Positivos',
+        en: 'F1 0.87 · -36% False Positives',
+      },
+      title: {
+        es: 'Detección de Fraude en Transacciones',
+        en: 'Transaction Fraud Detection',
+      },
+      description: {
+        es: 'Pipeline de Machine Learning para detectar transacciones fraudulentas desbalanceadas optimizando umbral de decisión y reduciendo falsas alarmas.',
+        en: 'Machine Learning pipeline detecting imbalanced fraudulent transactions by tuning decision thresholds and cutting false positives.',
+      },
+      tags: ['Python', 'scikit-learn', 'pandas', 'Imbalanced ML'],
+    },
+    {
+      repo: 'analisis-riesgo-credito',
+      category: 'analytics',
+      metric: {
+        es: 'PAR30/PAR90 · Vintage · Streamlit',
+        en: 'PAR30/PAR90 · Vintage · Streamlit',
+      },
+      title: {
+        es: 'Análisis de Riesgo de Crédito',
+        en: 'Credit Risk Analytics',
+      },
+      description: {
+        es: 'Evaluación de cartera de crédito con indicadores PAR30/PAR90, curvas de cosecha (Vintage) y tablero interactivo en Streamlit.',
+        en: 'Credit portfolio risk assessment featuring PAR30/PAR90 delinquency ratios, Vintage cohort curves, and an interactive Streamlit dashboard.',
+      },
+      tags: ['Python', 'Streamlit', 'SQL', 'Riesgo de Crédito'],
+    },
+    {
+      repo: 'segmentacion-clientes-rfm',
+      category: 'analytics',
+      metric: {
+        es: 'K-Means Silhouette 0.64 · CLV',
+        en: 'K-Means Silhouette 0.64 · CLV',
+      },
+      title: {
+        es: 'Segmentación de Clientes RFM & CLV',
+        en: 'Customer Segmentation (RFM & CLV)',
+      },
+      description: {
+        es: 'Segmentación no supervisada combinando Recencia, Frecuencia, Monto (RFM) y Customer Lifetime Value para estrategias de retención.',
+        en: 'Unsupervised clustering combining Recency, Frequency, Monetary (RFM) metrics and Customer Lifetime Value to drive retention.',
+      },
+      tags: ['Python', 'K-Means', 'RFM', 'CLV', 'scikit-learn'],
+    },
+    {
+      repo: 'monitoreo-canales-bancarios',
+      category: 'analytics',
+      metric: {
+        es: 'ETL Estrella · 3σ · Streamlit · Power BI',
+        en: 'Star Schema ETL · 3σ · Streamlit · Power BI',
+      },
+      title: {
+        es: 'Monitoreo de Canales Bancarios',
+        en: 'Banking Channels Monitoring',
+      },
+      description: {
+        es: 'Arquitectura ETL en esquema estrella con detección estadística de anomalías (3σ) y visualización ejecutiva en Streamlit y Power BI.',
+        en: 'Star-schema ETL pipeline with statistical anomaly detection (3σ) and executive dashboards in Streamlit and Power BI.',
+      },
+      tags: ['Python', 'ETL', 'Power BI', 'Streamlit', 'SQL'],
+    },
+    {
+      repo: 'prediccion-abandono-clientes',
+      category: 'analytics',
+      metric: {
+        es: 'CRISP-DM · scikit-learn · FastAPI',
+        en: 'CRISP-DM · scikit-learn · FastAPI',
+      },
+      title: {
+        es: 'Predicción de Abandono (Churn)',
+        en: 'Customer Churn Prediction',
+      },
+      description: {
+        es: 'Modelo predictivo de fuga de clientes bajo metodología CRISP-DM, expuesto como microservicio REST listo para inferencia en FastAPI.',
+        en: 'End-to-end customer churn prediction following CRISP-DM, served as a production-ready REST inference microservice with FastAPI.',
+      },
+      tags: ['CRISP-DM', 'scikit-learn', 'FastAPI', 'Python'],
+    },
+    {
+      repo: 'api-billetera-digital',
+      category: 'backend',
+      metric: {
+        es: 'Java 21 · Spring Boot · PostgreSQL · Docker',
+        en: 'Java 21 · Spring Boot · PostgreSQL · Docker',
+      },
+      title: {
+        es: 'API Billetera Digital',
+        en: 'Digital Wallet REST API',
+      },
+      description: {
+        es: 'Backend transaccional para cuentas, transferencias e historial con integridad ACID en PostgreSQL, contenedorización Docker y pruebas.',
+        en: 'Transactional backend for accounts, transfers, and ledger history with PostgreSQL ACID integrity, Dockerized deployment, and tests.',
+      },
+      tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
+    },
+    {
+      repo: 'conciliacion-bancaria-excel',
+      category: 'analytics',
+      metric: {
+        es: 'Python · Excel fórmulas dinámicas · SQL',
+        en: 'Python · Dynamic Excel Formulas · SQL',
+      },
+      title: {
+        es: 'Conciliación Bancaria Automatizada',
+        en: 'Automated Bank Reconciliation',
+      },
+      description: {
+        es: 'Automatización de cruces contables y extractos bancarios integrando Python, SQL y libros de Excel con fórmulas dinámicas auditable.',
+        en: 'Automated ledger-to-bank statement matching combining Python, SQL queries, and auditable Excel workbooks with dynamic formulas.',
+      },
+      tags: ['Python', 'Excel', 'SQL', 'Automatización'],
+    },
+    {
+      repo: 'park-net-backend',
+      category: 'backend',
+      metric: {
+        es: 'FastAPI · MongoDB · JWT · OWASP',
+        en: 'FastAPI · MongoDB · JWT · OWASP',
+      },
+      title: {
+        es: 'Park-Net Backend API',
+        en: 'Park-Net Backend API',
+      },
+      description: {
+        es: 'API REST asíncrona para gestión de parqueaderos con persistencia en MongoDB, autenticación JWT y controles de seguridad alineados a OWASP.',
+        en: 'Asynchronous REST API for smart parking management backed by MongoDB, JWT authentication, and OWASP security controls.',
+      },
+      tags: ['FastAPI', 'MongoDB', 'JWT', 'OWASP', 'Python'],
+    },
+  ];
+
+  // Application State
+  let currentLang = 'es';
+  let currentFilter = 'all';
+
+  // DOM References
+  const htmlEl = document.documentElement;
+  const projectsGrid = document.getElementById('projects-grid');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const langToggleBtn = document.getElementById('lang-toggle');
+  const langLabel = document.getElementById('lang-label');
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const menuToggleBtn = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const copyEmailText = document.getElementById('copy-email-text');
+  const yearEl = document.getElementById('year');
+
+  function getSaved(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value !== null ? value : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function setSaved(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }
+
+  // =========================================================================
+  // Theme Management
+  // =========================================================================
+  function applyTheme(theme) {
+    const normalized = theme === 'light' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', normalized);
+    setSaved('portfolio_theme', normalized);
+    updateThemeAria();
+  }
+
+  function updateThemeAria() {
+    if (!themeToggleBtn) return;
+    const isDark = htmlEl.getAttribute('data-theme') !== 'light';
+    const dict = I18N[currentLang];
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      isDark ? dict.aria_theme_to_light : dict.aria_theme_to_dark
+    );
+  }
+
+  // =========================================================================
+  // Language (i18n) Management
+  // =========================================================================
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'es';
+    htmlEl.setAttribute('lang', currentLang);
+    setSaved('portfolio_lang', currentLang);
+
+    const dict = I18N[currentLang];
+    document.title = dict.page_title;
+
+    if (langLabel) {
+      langLabel.textContent = currentLang.toUpperCase();
+    }
+    if (langToggleBtn) {
+      langToggleBtn.setAttribute('aria-label', dict.aria_lang_toggle);
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.textContent = dict[key];
+      }
+    });
+
+    updateThemeAria();
+    renderProjects();
+  }
+
+  // =========================================================================
+  // Projects Rendering & Filtering
+  // =========================================================================
+  function updateFilterCounts() {
+    const counts = {
+      all: PROJECTS.length,
+      analytics: PROJECTS.filter((p) => p.category === 'analytics').length,
+      backend: PROJECTS.filter((p) => p.category === 'backend').length,
+      frontend: PROJECTS.filter((p) => p.category === 'frontend').length,
+    };
+
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const key = el.getAttribute('data-count');
+      if (key && Object.prototype.hasOwnProperty.call(counts, key)) {
+        el.textContent = String(counts[key]);
+      }
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderProjects() {
+    if (!projectsGrid) return;
+
+    const dict = I18N[currentLang];
+    const filtered =
+      currentFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === currentFilter);
+
+    const githubIcon =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>';
+
+    const externalIcon =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
+
+    projectsGrid.innerHTML = filtered
+      .map((project, index) => {
+        const catLabel = dict.cat_labels[project.category] || project.category;
+        const repoUrl = `${GITHUB_BASE}${project.repo}`;
+        const liveBadgeHtml = project.liveUrl
+          ? `<span class="project-live-badge"><span class="pulse-dot" aria-hidden="true"></span>${escapeHtml(dict.live_badge)}</span>`
+          : '';
+        const liveButtonHtml = project.liveUrl
+          ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="project-link project-link-demo">${externalIcon}<span>${escapeHtml(dict.btn_demo)}</span></a>`
+          : '';
+        const tagsHtml = project.tags
+          .map((tag) => `<li>${escapeHtml(tag)}</li>`)
+          .join('');
+
+        return `
+          <article class="project-card${project.featured ? ' featured' : ''}" style="animation-delay: ${Math.min(index * 40, 240)}ms">
+            <div class="project-top">
+              <span class="project-category mono">${escapeHtml(catLabel)}</span>
+              ${liveBadgeHtml}
+            </div>
+            <h3 class="project-title">${escapeHtml(project.title[currentLang])}</h3>
+            <p class="project-repo-slug mono">${escapeHtml(project.repo)}</p>
+            <div class="project-metric mono">${escapeHtml(project.metric[currentLang])}</div>
+            <p class="project-desc">${escapeHtml(project.description[currentLang])}</p>
+            <ul class="project-tags">${tagsHtml}</ul>
+            <div class="project-actions">
+              ${liveButtonHtml}
+              <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="project-link project-link-repo">
+                ${githubIcon}
+                <span>${escapeHtml(dict.btn_repo)}</span>
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  // =========================================================================
+  // Mobile Menu
+  // =========================================================================
+  function setMobileMenu(open) {
+    if (!menuToggleBtn || !mobileMenu) return;
+    menuToggleBtn.setAttribute('aria-expanded', String(open));
+    mobileMenu.hidden = !open;
+  }
+
+  // =========================================================================
+  // Scroll Reveal & Active Nav Highlighting
+  // =========================================================================
+  function initObservers() {
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px' }
+      );
+      sections.forEach((sec) => sectionObserver.observe(sec));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  // =========================================================================
+  // Copy Email Utility
+  // =========================================================================
+  function handleCopyEmail() {
+    if (!copyEmailText) return;
+    const showCopied = () => {
+      copyEmailText.textContent = I18N[currentLang].copied_email;
+      setTimeout(() => {
+        copyEmailText.textContent = I18N[currentLang].copy_email;
+      }, 2200);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL_ADDRESS).then(showCopied).catch(() => {});
+    } else {
+      const temp = document.createElement('textarea');
+      temp.value = EMAIL_ADDRESS;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showCopied();
+      } catch {
+        // Ignore fallback failure
+      }
+      document.body.removeChild(temp);
+    }
+  }
+
+  // =========================================================================
+  // Event Listeners & Bootstrap
+  // =========================================================================
+  function init() {
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    const savedTheme = getSaved('portfolio_theme', 'dark');
+    const savedLang = getSaved('portfolio_lang', 'es');
+
+    updateFilterCounts();
+    applyTheme(savedTheme);
+    applyLanguage(savedLang);
+    initObservers();
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+      });
+    }
+
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'es' ? 'en' : 'es');
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        currentFilter = filter;
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        renderProjects();
+      });
+    });
+
+    if (menuToggleBtn) {
+      menuToggleBtn.addEventListener('click', () => {
+        const isOpen = menuToggleBtn.getAttribute('aria-expanded') === 'true';
+        setMobileMenu(!isOpen);
+      });
+    }
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenu(false);
+      }
+    });
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', handleCopyEmail);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
