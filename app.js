@@ -26,6 +26,7 @@
       hero_bio:
         'Construyo soluciones end-to-end que unen ciencia de datos, analítica financiera, arquitecturas backend robustas y despliegue en la nube. Enfocado en transformar datos transaccionales en métricas claras, modelos reproducibles y APIs listas para producción.',
       cta_live_demo: 'Ver Demo en Vivo (React)',
+      cta_download_cv: 'Descargar CV (PDF)',
       stat_projects: 'Proyectos técnicos',
       stat_aws: 'Certificaciones Academy',
       stat_langs: 'Idiomas (ES · ZH · EN)',
@@ -95,6 +96,7 @@
       hero_bio:
         'I build end-to-end solutions bridging data science, financial analytics, resilient backend architectures, and cloud deployment. Focused on turning transactional data into clear KPIs, reproducible ML models, and production-ready APIs.',
       cta_live_demo: 'View Live Demo (React)',
+      cta_download_cv: 'Download Resume (PDF)',
       stat_projects: 'Technical projects',
       stat_aws: 'AWS Academy Badges',
       stat_langs: 'Languages (ES · ZH · EN)',
@@ -288,6 +290,40 @@
         en: 'Automated ledger-to-bank statement matching combining Python, SQL queries, and auditable Excel workbooks with dynamic formulas.',
       },
       tags: ['Python', 'Excel', 'SQL', 'Automatización'],
+    },
+    {
+      repo: 'pipeline-datos-aws-serverless',
+      category: 'backend',
+      metric: {
+        es: 'AWS Lambda · S3 · DynamoDB · Terraform',
+        en: 'AWS Lambda · S3 · DynamoDB · Terraform',
+      },
+      title: {
+        es: 'Pipeline Serverless de Datos en AWS',
+        en: 'AWS Serverless Banking Data Pipeline',
+      },
+      description: {
+        es: 'ETL event-driven en AWS (S3 Raw → Lambda → S3 Curated/Quarantine + DynamoDB) con IaC en Terraform y pruebas locales gratuitas con moto.',
+        en: 'Event-driven AWS ETL (S3 Raw → Lambda → S3 Curated/Quarantine + DynamoDB) with Terraform IaC and zero-cost local testing via moto.',
+      },
+      tags: ['AWS', 'Lambda', 'DynamoDB', 'Terraform', 'Python'],
+    },
+    {
+      repo: 'calidad-datos-bancarios-sql',
+      category: 'analytics',
+      metric: {
+        es: '5 Dimensiones DQ · 12 Reglas SQL · HTML',
+        en: '5 DQ Dimensions · 12 SQL Rules · HTML',
+      },
+      title: {
+        es: 'Framework de Calidad de Datos Bancarios',
+        en: 'Banking Data Quality Framework',
+      },
+      description: {
+        es: 'Motor declarativo en Python y SQL que audita 49.000 registros sobre 5 dimensiones de calidad, calcula un Health Score ponderado y genera reporte HTML.',
+        en: 'Declarative Python + SQL engine auditing 49k records across 5 data quality dimensions with a severity-weighted Health Score and HTML report.',
+      },
+      tags: ['SQL', 'Data Quality', 'Python', 'DataOps'],
     },
     {
       repo: 'park-net-backend',
