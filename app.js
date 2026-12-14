@@ -37,8 +37,9 @@
         'Selección de proyectos en analítica financiera, machine learning, inteligencia de negocios y desarrollo backend con métricas verificables.',
       filter_all: 'Todos',
       filter_analytics: 'Analítica & ML',
-      filter_backend: 'Backend',
-      filter_frontend: 'Frontend & BI',
+      filter_security: 'Ciberseguridad',
+      filter_backend: 'Backend & Cloud',
+      filter_frontend: 'Frontend & Demos',
       live_badge: 'Demo en Vivo',
       btn_demo: 'Demo en Vivo',
       btn_repo: 'Ver Código',
@@ -76,8 +77,9 @@
       aria_theme_to_dark: 'Cambiar a modo oscuro',
       cat_labels: {
         analytics: 'Analítica & ML',
-        backend: 'Backend',
-        frontend: 'Frontend & BI',
+        security: 'Ciberseguridad',
+        backend: 'Backend & Cloud',
+        frontend: 'Frontend & Demos',
       },
     },
     en: {
@@ -107,8 +109,9 @@
         'Selected work across financial analytics, machine learning, business intelligence, and backend engineering with measurable outcomes.',
       filter_all: 'All',
       filter_analytics: 'Analytics & ML',
-      filter_backend: 'Backend',
-      filter_frontend: 'Frontend & BI',
+      filter_security: 'Cybersecurity',
+      filter_backend: 'Backend & Cloud',
+      filter_frontend: 'Frontend & Demos',
       live_badge: 'Live Demo',
       btn_demo: 'Live Demo',
       btn_repo: 'Source Code',
@@ -146,8 +149,9 @@
       aria_theme_to_dark: 'Switch to dark mode',
       cat_labels: {
         analytics: 'Analytics & ML',
-        backend: 'Backend',
-        frontend: 'Frontend & BI',
+        security: 'Cybersecurity',
+        backend: 'Backend & Cloud',
+        frontend: 'Frontend & Demos',
       },
     },
   };
@@ -326,6 +330,59 @@
       tags: ['SQL', 'Data Quality', 'Python', 'DataOps'],
     },
     {
+      repo: 'analizador-logs-seguridad',
+      category: 'security',
+      metric: {
+        es: 'MITRE ATT&CK · T1110 · T1190 · T1595 · T1530',
+        en: 'MITRE ATT&CK · T1110 · T1190 · T1595 · T1530',
+      },
+      title: {
+        es: 'Analizador de Logs de Seguridad (SOC)',
+        en: 'Security Log Analyzer (Blue Team / SOC)',
+      },
+      description: {
+        es: 'Motor SIEM/SOC en Python y SQL que analiza 15.000 logs HTTP/Auth, detecta fuerza bruta, SQLi, XSS, escaneos y exfiltración mapeados a MITRE ATT&CK con reporte HTML.',
+        en: 'Python & SQL SIEM/SOC engine parsing 15k HTTP/Auth logs to detect brute force, SQLi, XSS, scanning, and exfiltration mapped to MITRE ATT&CK with an HTML report.',
+      },
+      tags: ['Cybersecurity', 'MITRE ATT&CK', 'Python', 'SQL', 'SOC'],
+    },
+    {
+      repo: 'pronostico-demanda-cajeros-ml',
+      category: 'analytics',
+      metric: {
+        es: 'WAPE 5.76% · -77.7% Costos Operativos',
+        en: 'WAPE 5.76% · -77.7% Operating Costs',
+      },
+      title: {
+        es: 'Pronóstico de Demanda en Cajeros ATM',
+        en: 'ATM Cash Demand Forecasting',
+      },
+      description: {
+        es: 'Modelado de series de tiempo con split cronológico, estacionalidad de quincenas y HistGradientBoosting que optimiza recargas de efectivo y genera plan en Excel.',
+        en: 'Chronological time-series forecasting capturing payroll seasonality with HistGradientBoosting to optimize cash replenishment and generate Excel schedules.',
+      },
+      tags: ['Time Series', 'scikit-learn', 'Python', 'Forecasting', 'Excel'],
+    },
+    {
+      repo: 'simulador-credito-react',
+      category: 'frontend',
+      featured: true,
+      liveUrl: 'https://codeuserbelike.github.io/simulador-credito-react/',
+      metric: {
+        es: 'EA → MV · Amortización · Score/PD/EL · CSV',
+        en: 'EA → MV · Amortization · Score/PD/EL · CSV',
+      },
+      title: {
+        es: 'Simulador de Crédito y Riesgo (React)',
+        en: 'Credit Risk & Amortization Simulator',
+      },
+      description: {
+        es: 'Aplicación web interactiva en React + TypeScript con conversión de tasa EA a MV, amortización francesa, abonos extra, evaluación DTI/PD/EL y exportación a CSV.',
+        en: 'Interactive React + TypeScript web app with Colombian EA-to-MV rate conversion, French amortization, extra payments, DTI/PD/EL risk scoring, and CSV export.',
+      },
+      tags: ['React', 'TypeScript', 'Recharts', 'Tailwind CSS', 'Vitest'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
@@ -434,6 +491,7 @@
     const counts = {
       all: PROJECTS.length,
       analytics: PROJECTS.filter((p) => p.category === 'analytics').length,
+      security: PROJECTS.filter((p) => p.category === 'security').length,
       backend: PROJECTS.filter((p) => p.category === 'backend').length,
       frontend: PROJECTS.filter((p) => p.category === 'frontend').length,
     };
