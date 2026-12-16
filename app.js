@@ -383,6 +383,76 @@
       tags: ['React', 'TypeScript', 'Recharts', 'Tailwind CSS', 'Vitest'],
     },
     {
+      repo: 'consola-ciberseguridad-react',
+      category: 'security',
+      featured: true,
+      liveUrl: 'https://codeuserbelike.github.io/consola-ciberseguridad-react/',
+      metric: {
+        es: 'Entropía + CSPRNG · JWT · Headers OWASP · CSP',
+        en: 'Entropy + CSPRNG · JWT · OWASP Headers · CSP',
+      },
+      title: {
+        es: 'Consola de Ciberseguridad (AppSec)',
+        en: 'Cybersecurity AppSec Console (React)',
+      },
+      description: {
+        es: 'Herramienta interactiva 100% en navegador con analizador/generador de contraseñas, auditor JWT, evaluador de headers HTTP OWASP y constructor de CSP.',
+        en: '100% client-side AppSec workbench featuring a password entropy analyzer & CSPRNG, JWT auditor, OWASP HTTP headers grader, and live CSP builder.',
+      },
+      tags: ['React', 'TypeScript', 'OWASP', 'Cybersecurity', 'Vitest'],
+    },
+    {
+      repo: 'auditor-seguridad-owasp',
+      category: 'security',
+      metric: {
+        es: 'OWASP Top 10 · Headers · JWT · Secretos',
+        en: 'OWASP Top 10 · Headers · JWT · Secrets',
+      },
+      title: {
+        es: 'Auditor de Seguridad OWASP Top 10',
+        en: 'OWASP Top 10 Security Auditor',
+      },
+      description: {
+        es: 'Auditor AppSec en Python que evalúa headers HTTP, detecta JWT inseguros (alg:none, PII, secretos débiles) y escanea secretos en código con entropía de Shannon.',
+        en: 'Python AppSec auditor checking HTTP security headers, insecure JWTs (alg:none, PII, weak secrets), and hardcoded secrets via Shannon entropy with a CI gate.',
+      },
+      tags: ['Python', 'OWASP', 'AppSec', 'JWT', 'DevSecOps'],
+    },
+    {
+      repo: 'escaner-red-auditoria-tls',
+      category: 'security',
+      metric: {
+        es: 'Loopback Guardrail · Puertos TCP · TLS/X.509',
+        en: 'Loopback Guardrail · TCP Ports · TLS/X.509',
+      },
+      title: {
+        es: 'Escáner de Red y Auditoría TLS/X.509',
+        en: 'Defensive Port Scanner & TLS Auditor',
+      },
+      description: {
+        es: 'Herramienta defensiva en Python limitada por guardrail a localhost que audita puertos TCP concurrentes, protocolos TLS, cifrados débiles y vigencia X.509.',
+        en: 'Defensive Python utility with strict loopback guardrails auditing concurrent TCP ports, TLS protocol versions, weak ciphers, and X.509 certificate lifecycles.',
+      },
+      tags: ['Python', 'Sockets', 'TLS', 'X.509', 'Blue Team'],
+    },
+    {
+      repo: 'ab-testing-campanas-bancarias',
+      category: 'analytics',
+      metric: {
+        es: 'Z-test +1.26 pp (p<0.001) · SRM · ROI 160%',
+        en: 'Z-test +1.26 pp (p<0.001) · SRM · 160% ROI',
+      },
+      title: {
+        es: 'A/B Testing Estadístico en Campañas',
+        en: 'Statistical A/B Testing for Banking',
+      },
+      description: {
+        es: 'Framework de experimentación sobre 24.000 clientes con potencia/MDE, prueba SRM, Z-test, Mann-Whitney U, guardrails, Bonferroni y proyección financiera en Excel.',
+        en: 'Experimentation framework on 24k customers covering power/MDE, SRM check, Z-test, Mann-Whitney U, guardrails, Bonferroni correction, and Excel ROI reporting.',
+      },
+      tags: ['Python', 'SciPy', 'A/B Testing', 'Statistics', 'Excel'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
