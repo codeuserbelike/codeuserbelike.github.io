@@ -453,6 +453,57 @@
       tags: ['Python', 'SciPy', 'A/B Testing', 'Statistics', 'Excel'],
     },
     {
+      repo: 'auditor-seguridad-aws-iam',
+      category: 'security',
+      metric: {
+        es: 'CIS AWS v3.0 · IAM · Terraform IaC · Bandit',
+        en: 'CIS AWS v3.0 · IAM · Terraform IaC · Bandit',
+      },
+      title: {
+        es: 'Auditor de Seguridad AWS IAM y Terraform',
+        en: 'AWS IAM & Terraform CIS Security Auditor',
+      },
+      description: {
+        es: 'Escáner CSPM/IaC offline en Python que audita políticas IAM y archivos Terraform (S3, SG, RDS, CloudTrail) bajo CIS AWS Benchmark con reporte HTML y gate CI.',
+        en: 'Offline Python CSPM/IaC scanner auditing AWS IAM policies and Terraform configs (S3, SG, RDS, CloudTrail) against CIS AWS Benchmark with HTML report & CI gate.',
+      },
+      tags: ['AWS', 'Terraform', 'CIS Benchmark', 'DevSecOps', 'Python'],
+    },
+    {
+      repo: 'detector-phishing-urls-ml',
+      category: 'security',
+      metric: {
+        es: 'ROC-AUC 0.98 · Levenshtein · 16 Features · CLI',
+        en: 'ROC-AUC 0.98 · Levenshtein · 16 Features · CLI',
+      },
+      title: {
+        es: 'Detector de URLs de Phishing (ML)',
+        en: 'Banking Phishing URL Detector (ML)',
+      },
+      description: {
+        es: 'Clasificador de phishing bancario con 16 features léxicas (entropía, typosquatting con Levenshtein, subdominios) y HistGradientBoosting con CLI explicable.',
+        en: 'Banking phishing URL classifier combining 16 lexical features (entropy, Levenshtein typosquatting, subdomains) and HistGradientBoosting with an explainable CLI.',
+      },
+      tags: ['Cybersecurity', 'scikit-learn', 'Python', 'ML', 'AppSec'],
+    },
+    {
+      repo: 'data-warehouse-bancario-sql',
+      category: 'analytics',
+      metric: {
+        es: 'Kimball · SCD Tipo 2 · ETL Idempotente · SQL',
+        en: 'Kimball · SCD Type 2 · Idempotent ETL · SQL',
+      },
+      title: {
+        es: 'Data Warehouse Bancario con SCD Tipo 2',
+        en: 'Banking Data Warehouse (SCD Type 2)',
+      },
+      description: {
+        es: 'Almacén dimensional Kimball con histórico de clientes SCD Tipo 2 (row_hash), cargas incrementales idempotentes y consultas SQL As-Was vs. As-Is.',
+        en: 'Kimball dimensional warehouse with SCD Type 2 customer history (row_hash), idempotent incremental batch loads, and As-Was vs. As-Is point-in-time SQL.',
+      },
+      tags: ['SQL', 'Data Warehouse', 'SCD Type 2', 'Python', 'ETL'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
