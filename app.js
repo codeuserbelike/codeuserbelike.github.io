@@ -504,6 +504,40 @@
       tags: ['SQL', 'Data Warehouse', 'SCD Type 2', 'Python', 'ETL'],
     },
     {
+      repo: 'escaner-dependencias-sbom',
+      category: 'security',
+      metric: {
+        es: 'CycloneDX 1.5 · CVEs/CVSS v3.1 · PyPI/npm/Maven',
+        en: 'CycloneDX 1.5 · CVEs/CVSS v3.1 · PyPI/npm/Maven',
+      },
+      title: {
+        es: 'Generador SBOM y Auditor de CVEs',
+        en: 'CycloneDX SBOM & Dependency CVE Auditor',
+      },
+      description: {
+        es: 'Motor SCA offline que parsea requirements.txt, package.json y pom.xml, genera SBOM CycloneDX 1.5, detecta CVEs críticos (Log4Shell, Spring4Shell) y bloquea CI.',
+        en: 'Offline SCA engine parsing requirements.txt, package.json & pom.xml to emit CycloneDX 1.5 SBOMs, flag critical CVEs (Log4Shell, Spring4Shell) and enforce CI gates.',
+      },
+      tags: ['SBOM', 'CycloneDX', 'CVEs', 'DevSecOps', 'Python'],
+    },
+    {
+      repo: 'gestor-cifrado-archivos-aes',
+      category: 'security',
+      metric: {
+        es: 'AES-256-GCM · Scrypt KDF · AAD · HMAC-SHA256',
+        en: 'AES-256-GCM · Scrypt KDF · AAD · HMAC-SHA256',
+      },
+      title: {
+        es: 'Gestor de Cifrado Autenticado (AES-256-GCM)',
+        en: 'Authenticated File Encryption CLI (AES-256-GCM)',
+      },
+      description: {
+        es: 'CLI de cifrado AEAD con AES-256-GCM, derivación Scrypt, contenedor binario .aenc con verificación de manipulación de 1 bit y manifiestos HMAC-SHA256.',
+        en: 'AEAD file encryption CLI built on AES-256-GCM, Scrypt KDF, versioned .aenc binary container with 1-bit tamper rejection, and HMAC-SHA256 backup manifests.',
+      },
+      tags: ['Cryptography', 'AES-256-GCM', 'Scrypt', 'HMAC', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
