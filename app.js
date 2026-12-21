@@ -576,6 +576,42 @@
       tags: ['SIEM', 'Sigma', 'MITRE ATT&CK', 'Blue Team', 'YAML', 'Python'],
     },
     {
+      repo: 'matriz-mitre-attack-react',
+      category: 'security',
+      featured: true,
+      liveUrl: 'https://codeuserbelike.github.io/matriz-mitre-attack-react/',
+      metric: {
+        es: '6 Tácticas · 14 Técnicas · Playbooks SOC · Navigator JSON',
+        en: '6 Tactics · 14 Techniques · SOC Playbooks · Navigator JSON',
+      },
+      title: {
+        es: 'Matriz MITRE ATT&CK & Playbooks SOC',
+        en: 'MITRE ATT&CK Matrix & SOC Playbooks',
+      },
+      description: {
+        es: 'Aplicación interactiva en React + TypeScript que conecta mis 8 repos de seguridad en una matriz MITRE ATT&CK con simulación de brechas, playbooks NIST y exportación Navigator.',
+        en: 'Interactive React + TypeScript matrix unifying 8 security repositories under MITRE ATT&CK with live coverage simulation, NIST SOC playbooks, and Navigator JSON export.',
+      },
+      tags: ['MITRE ATT&CK', 'React', 'TypeScript', 'SOC', 'Blue Team', 'Vitest'],
+    },
+    {
+      repo: 'simulador-firewall-waf-python',
+      category: 'security',
+      metric: {
+        es: 'FastAPI ASGI · Token Bucket · SQLi/XSS/SSRF · BLOCK/MONITOR',
+        en: 'FastAPI ASGI · Token Bucket · SQLi/XSS/SSRF · BLOCK/MONITOR',
+      },
+      title: {
+        es: 'Mini-WAF y Rate Limiter (FastAPI)',
+        en: 'FastAPI Mini-WAF & Token-Bucket Rate Limiter',
+      },
+      description: {
+        es: 'Middleware ASGI en Python con Rate Limiter Token Bucket, detección OWASP (SQLi, XSS, LFI, SSRF IMDS, bots), anti-evasión por doble encoding y modo sombra MONITOR.',
+        en: 'Pure ASGI middleware in Python combining Token-Bucket rate limiting, OWASP attack detection (SQLi, XSS, LFI, IMDS SSRF, bots), double-encoding normalization, and MONITOR shadow mode.',
+      },
+      tags: ['FastAPI', 'WAF', 'Rate Limiting', 'OWASP', 'AppSec', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
