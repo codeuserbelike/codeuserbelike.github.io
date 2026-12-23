@@ -612,6 +612,40 @@
       tags: ['FastAPI', 'WAF', 'Rate Limiting', 'OWASP', 'AppSec', 'Python'],
     },
     {
+      repo: 'auditor-privacidad-pii-dlpscan',
+      category: 'security',
+      metric: {
+        es: 'Ley 1581 · PCI-DSS · Luhn · NIT DIAN · HMAC-SHA256',
+        en: 'Ley 1581 · PCI-DSS · Luhn · DIAN NIT · HMAC-SHA256',
+      },
+      title: {
+        es: 'Escáner DLP y Anonimizador PII (Colombia)',
+        en: 'Colombian PII DLP Scanner & Anonymizer',
+      },
+      description: {
+        es: 'Motor DLP alineado a Ley 1581 y PCI-DSS con validación Luhn y NIT DIAN módulo 11, enmascaramiento y seudonimización HMAC-SHA256 (0 fugas residuales) y reporte HTML.',
+        en: 'DLP scanner aligned with Colombia Ley 1581 & PCI-DSS using Luhn and DIAN mod-11 NIT validation, masking & HMAC-SHA256 pseudonymization (0 residual leaks) and HTML report.',
+      },
+      tags: ['DLP', 'Ley 1581', 'PCI-DSS', 'Privacy', 'HMAC', 'Python'],
+    },
+    {
+      repo: 'detector-beaconing-red-python',
+      category: 'security',
+      metric: {
+        es: 'C2 Beaconing (F1 1.00) · DGA (F1 0.96) · MITRE T1071/T1568',
+        en: 'C2 Beaconing (F1 1.00) · DGA (F1 0.96) · MITRE T1071/T1568',
+      },
+      title: {
+        es: 'Detector de C2 Beaconing y Dominios DGA',
+        en: 'C2 Beaconing & DGA Threat Hunting Detector',
+      },
+      description: {
+        es: 'Caza de amenazas de red en Python sobre NetFlow y DNS: detecta C2 Beaconing por jitter/CV y dominios DGA por entropía con listas blancas anti-falsos positivos y reporte SOC.',
+        en: 'Network threat hunting engine over NetFlow & DNS detecting C2 Beaconing via jitter/CV and DGA domains via Shannon entropy with allowlists (0% FPR) and SOC HTML report.',
+      },
+      tags: ['Threat Hunting', 'MITRE ATT&CK', 'C2 Beaconing', 'DGA', 'Statistics', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
