@@ -646,6 +646,40 @@
       tags: ['Threat Hunting', 'MITRE ATT&CK', 'C2 Beaconing', 'DGA', 'Statistics', 'Python'],
     },
     {
+      repo: 'monitor-drift-modelos-mlops',
+      category: 'analytics',
+      metric: {
+        es: 'PSI · KS · Jensen-Shannon · SR 11-7 · +0.29 ROC-AUC',
+        en: 'PSI · KS · Jensen-Shannon · SR 11-7 · +0.29 ROC-AUC',
+      },
+      title: {
+        es: 'Monitor MLOps de Drift y Riesgo de Modelos',
+        en: 'MLOps Model Drift & SR 11-7 Risk Monitor',
+      },
+      description: {
+        es: 'Monitoreo MLOps sobre 6 cortes mensuales (12k registros): detecta Data/Concept Drift con PSI, KS y Jensen-Shannon y valida reentrenamiento Champion vs. Challenger (+0.29 ROC-AUC).',
+        en: 'Production MLOps monitor across 6 monthly cohorts (12k records) detecting Data & Concept Drift via PSI, KS, and Jensen-Shannon with Champion vs. Challenger retraining (+0.29 ROC-AUC).',
+      },
+      tags: ['MLOps', 'PSI', 'scikit-learn', 'SciPy', 'Model Risk', 'Python'],
+    },
+    {
+      repo: 'firewall-seguridad-llm-promptguard',
+      category: 'security',
+      metric: {
+        es: 'OWASP LLM Top 10 · F1 98.95% · 0% FP · FastAPI',
+        en: 'OWASP LLM Top 10 · F1 98.95% · 0% FPR · FastAPI',
+      },
+      title: {
+        es: 'Firewall de Seguridad para LLMs (PromptGuard)',
+        en: 'OWASP LLM Security Firewall (PromptGuard)',
+      },
+      description: {
+        es: 'Guardrail bidireccional en FastAPI contra OWASP LLM Top 10: detecta Prompt Injection directo/RAG/Base64, valida Tool-Calling (LLM06) y filtra fugas Luhn/XSS en salidas (0.18 ms P95).',
+        en: 'Bidirectional FastAPI guardrail against OWASP LLM Top 10 detecting direct/RAG/Base64 Prompt Injection, enforcing LLM06 Tool-Calling policies, and redacting Luhn/XSS output leaks (0.18 ms P95).',
+      },
+      tags: ['AI Security', 'OWASP LLM', 'FastAPI', 'Prompt Injection', 'DLP', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
