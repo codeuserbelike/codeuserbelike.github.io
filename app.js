@@ -680,6 +680,23 @@
       tags: ['AI Security', 'OWASP LLM', 'FastAPI', 'Prompt Injection', 'DLP', 'Python'],
     },
     {
+      repo: 'motor-correlacion-fraude-grafos',
+      category: 'analytics',
+      metric: {
+        es: 'AML · Grafos · Smurfing · Layering · F1 100%',
+        en: 'AML · Graphs · Smurfing · Layering · F1 100%',
+      },
+      title: {
+        es: 'Motor AML y Correlación de Fraude con Grafos',
+        en: 'AML & Fraud Graph Correlation Engine',
+      },
+      description: {
+        es: 'Motor de análisis de grafos en Python puro sobre 4.500 transferencias COP: detecta anillos circulares, smurfing y cuentas mula con propagación de riesgo (F1 100%, 0% FP) y reporte HTML.',
+        en: 'Pure-Python graph analytics engine over 4,500 synthetic COP transfers detecting circular layering rings, smurfing hubs, and mule accounts with risk propagation (F1 100%, 0% FPR).',
+      },
+      tags: ['AML', 'Graph Analytics', 'Fraud Detection', 'Python', 'Statistics'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
