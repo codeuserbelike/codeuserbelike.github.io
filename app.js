@@ -697,6 +697,23 @@
       tags: ['AML', 'Graph Analytics', 'Fraud Detection', 'Python', 'Statistics'],
     },
     {
+      repo: 'pipeline-etl-medallion-sql',
+      category: 'analytics',
+      metric: {
+        es: 'Medallion · Bronze/Silver/Gold · Data Contracts · $0 dif.',
+        en: 'Medallion · Bronze/Silver/Gold · Data Contracts · $0 diff',
+      },
+      title: {
+        es: 'Pipeline ETL Medallion Lakehouse (SQL)',
+        en: 'Medallion Lakehouse ETL Pipeline (SQL)',
+      },
+      description: {
+        es: 'Arquitectura Bronze → Silver → Gold en Python y SQLite sobre 6.000 eventos: Data Contracts, cuarentena, UPSERT idempotente, linaje SLA y conciliación exacta ($0.00 COP).',
+        en: 'Bronze → Silver → Gold pipeline in Python & SQLite over 6,000 events with Data Contracts, quarantine routing, idempotent UPSERT, SLA lineage, and exact $0.00 COP reconciliation.',
+      },
+      tags: ['ETL', 'Medallion', 'Data Contracts', 'SQLite', 'DataOps', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
