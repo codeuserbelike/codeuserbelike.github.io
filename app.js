@@ -714,6 +714,23 @@
       tags: ['ETL', 'Medallion', 'Data Contracts', 'SQLite', 'DataOps', 'Python'],
     },
     {
+      repo: 'auditor-rbac-zerotrust-python',
+      category: 'security',
+      metric: {
+        es: 'Zero Trust · RBAC/SoD · IAM Score 71.5 → 100 A · SOX',
+        en: 'Zero Trust · RBAC/SoD · IAM Score 71.5 → 100 A · SOX',
+      },
+      title: {
+        es: 'Auditor Zero-Trust, RBAC y Segregación SoD',
+        en: 'Zero-Trust, RBAC & SoD IAM Auditor',
+      },
+      description: {
+        es: 'Auditoría IAM alineada a NIST SP 800-207, ISO 27001 y SOX ITGC sobre 350 identidades: detecta combinaciones tóxicas SoD, privilege creep y cuentas zombi (F1 100%) con plan de remediación.',
+        en: 'IAM governance auditor aligned with NIST SP 800-207, ISO 27001 & SOX ITGC across 350 identities detecting toxic SoD pairs, privilege creep, and zombie accounts (F1 100%) with remediation plan.',
+      },
+      tags: ['Zero Trust', 'RBAC', 'IAM', 'SOX', 'ISO 27001', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
