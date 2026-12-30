@@ -731,6 +731,23 @@
       tags: ['Zero Trust', 'RBAC', 'IAM', 'SOX', 'ISO 27001', 'Python'],
     },
     {
+      repo: 'simulador-respuestas-incidentes-soar',
+      category: 'security',
+      metric: {
+        es: 'SOAR · NIST 800-61 · MTTR −96.4% · SLA 100%',
+        en: 'SOAR · NIST 800-61 · MTTR −96.4% · 100% SLA',
+      },
+      title: {
+        es: 'Motor SOAR de Respuesta a Incidentes',
+        en: 'SOAR Incident Response Playbook Engine',
+      },
+      description: {
+        es: 'Motor SOAR en Python y YAML con 4 playbooks NIST SP 800-61: modo DRY_RUN/ENFORCE, allowlist anti-falso aislamiento y rollback. Reduce MTTR de 42.9 a 1.6 min (−96.4%).',
+        en: 'Python & YAML SOAR engine with 4 NIST SP 800-61 playbooks, DRY_RUN/ENFORCE modes, allowlist protection, and rollback audit trail. Cuts MTTR from 42.9m to 1.6m (−96.4%).',
+      },
+      tags: ['SOAR', 'YAML', 'NIST 800-61', 'SOC', 'Blue Team', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
