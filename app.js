@@ -748,6 +748,23 @@
       tags: ['SOAR', 'YAML', 'NIST 800-61', 'SOC', 'Blue Team', 'Python'],
     },
     {
+      repo: 'auditor-contratos-api-openapi',
+      category: 'security',
+      metric: {
+        es: 'OWASP API Top 10 · OpenAPI 3.1 · Legacy 0 F → Hardened 100 A',
+        en: 'OWASP API Top 10 · OpenAPI 3.1 · Legacy 0 F → Hardened 100 A',
+      },
+      title: {
+        es: 'Auditor OpenAPI / OWASP API Security Top 10',
+        en: 'OpenAPI / OWASP API Security Top 10 Auditor',
+      },
+      description: {
+        es: 'Auditor estático de contratos OpenAPI 3.x con 12 reglas (API1–API9: BOLA, Auth, BOPLA, Rate Limit, BFLA, Misconfig, inventario) y CI gate --min-score. Reporte HTML y Bandit.',
+        en: 'Static OpenAPI 3.x contract auditor with 12 rules (API1–API9: BOLA, Auth, BOPLA, Rate Limit, BFLA, Misconfig, inventory) and CI gate --min-score. HTML report & Bandit SAST.',
+      },
+      tags: ['OWASP API', 'OpenAPI', 'DevSecOps', 'Shift-Left', 'YAML', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
