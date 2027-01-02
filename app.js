@@ -765,6 +765,23 @@
       tags: ['OWASP API', 'OpenAPI', 'DevSecOps', 'Shift-Left', 'YAML', 'Python'],
     },
     {
+      repo: 'optimizador-portafolio-riesgo-var',
+      category: 'analytics',
+      metric: {
+        es: 'Markowitz · VaR/CVaR · Monte Carlo 10k · Kupiec green · Sharpe 0.49',
+        en: 'Markowitz · VaR/CVaR · 10k Monte Carlo · Kupiec green · Sharpe 0.49',
+      },
+      title: {
+        es: 'Optimizador de Portafolio y Riesgo (VaR/CVaR)',
+        en: 'Portfolio Optimization & Market Risk (VaR/CVaR)',
+      },
+      description: {
+        es: 'Frontera eficiente de Markowitz, Máximo Sharpe y Risk Parity sobre 8 activos sintéticos (5 años). Incluye VaR/CVaR histórico, paramétrico y Monte Carlo + backtesting Kupiec POF (zona Basilea green).',
+        en: 'Markowitz efficient frontier, Max Sharpe, and Risk Parity across 8 synthetic assets (5 years). Includes Historical, Parametric & 10k Monte Carlo VaR/CVaR + Kupiec POF backtesting (Basel green zone).',
+      },
+      tags: ['Quant Finance', 'VaR', 'CVaR', 'Markowitz', 'SciPy', 'Python'],
+    },
+    {
       repo: 'park-net-backend',
       category: 'backend',
       metric: {
